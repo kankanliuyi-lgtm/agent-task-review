@@ -450,6 +450,41 @@
         padding: 16px;
       }
 
+      .validation-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .validation-item {
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+
+      .validation-item strong {
+        display: block;
+        font-size: 15px;
+      }
+
+      .validation-item p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .decision-note {
+        margin-top: 18px;
+        border-left: 4px solid var(--accent);
+        background: #f3f8f7;
+        padding: 16px 18px;
+        color: #28564f;
+        font-size: 15px;
+        font-weight: 750;
+        line-height: 1.65;
+      }
+
       .dashboard-shell {
         overflow: hidden;
         border: 1px solid #cfd6e2;
@@ -932,6 +967,10 @@
         .asset-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        .validation-grid {
+          grid-template-columns: 1fr;
+        }
       }
 
       @media (max-width: 720px) {
@@ -998,6 +1037,7 @@
             <a href="#problem">问题</a>
             <a href="#method">方法</a>
             <a href="#findings">发现</a>
+            <a href="#validation">验证</a>
             <a href="#dashboard">Dashboard</a>
           </nav>
           <div class="filters" aria-label="Dashboard filters">
@@ -1300,6 +1340,34 @@
               <strong>Phase 1 报告</strong>
               <span>把实验结果转成作品集叙事。</span>
             </div>
+          </div>
+        </section>
+
+        <section class="panel case-section" id="validation">
+          <div class="section-kicker">
+            <p class="eyebrow">User Validation</p>
+            <span class="section-tag">V1 closing note</span>
+          </div>
+          <h2>首轮外部反馈已经开始收集，V1 在这里收口。</h2>
+          <p>
+            公开 Demo 已经分享给真实 AI 工具用户。当前反馈可以支持一个阶段判断：页面能够作为可用 MVP 继续接受体验，但现阶段不需要继续扩展账号系统、数据库或复杂图表。
+          </p>
+          <div class="validation-grid">
+            <div class="validation-item">
+              <strong>验证目标</strong>
+              <p>观察用户能否理解这是任务复盘工具，并完成一次真实 Agent 任务记录。</p>
+            </div>
+            <div class="validation-item">
+              <strong>当前状态</strong>
+              <p>公开网址已上线，首轮反馈已开始收集。更细的可用性结论仍需持续记录用户原话。</p>
+            </div>
+            <div class="validation-item">
+              <strong>下一版优先级</strong>
+              <p>如果继续迭代，优先降低长期记录成本，例如从对话记录中自动提取任务字段。</p>
+            </div>
+          </div>
+          <div class="decision-note">
+            V1 决策：停止堆功能，冻结当前版本。后续只有在真实反馈反复指向同一问题时，才进入针对性迭代。
           </div>
         </section>
 
